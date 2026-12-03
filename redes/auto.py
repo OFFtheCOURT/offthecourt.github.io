@@ -109,7 +109,10 @@ def guion(lg, nivel=0):
         if m <= 3 and not ot: hooks.append((60 + (3 - m) * 2, 'ajustado', [(f"final de infarto entre {S(V)} y {S(Lc)}", 'FINAL DE INFARTO'), (f"{S(W)} {Wv_('gana', 'ganan')} por la mínima", 'POR LA MÍNIMA'),
                                                               (f"{S(W)} {Wv_('sufre', 'sufren')} hasta el final", 'AL LÍMITE'), (f"infarto: {S(W)} {Wv_('gana', 'ganan')} de {m}", f'+{m} AL FINAL'), (f"{S(W)} {Wv_('aguanta', 'aguantan')} hasta el final", 'AL LÍMITE'),
                                                               (f"agonía y victoria {de(W)}", 'FINAL DE INFARTO'), (f"partidazo hasta el final entre {S(V)} y {S(Lc)}", 'FINAL DE INFARTO')]))
-        if eu and Ls['corto'] in GRANDES:   # en España lo que más interesa: cae un grande
+        if eu and Ls['corto'] in GRANDES and W['corto'] in GRANDES:   # Clásico: no es una sorpresa, es EL partido
+            hooks.append((85, 'clasico', [(f"{S(W)} {Wv_('gana', 'ganan')} el Clásico", 'EL CLÁSICO'), (f"el Clásico es {de(W)[3:] if de(W).startswith('de ') else de(W)}", 'EL CLÁSICO'),
+                                          (f"{S(W)} {Wv_('se lleva', 'se llevan')} el Clásico", 'EL CLÁSICO')]))
+        elif eu and Ls['corto'] in GRANDES:   # en España lo que más interesa: cae un grande
             hooks.append((78, 'grande', [(f"{S(W)} {Wv_('tumba', 'tumban')} {al(Ls)}", f"CAE EL {Ls['corto'].upper()}"), (f"golpe {de(W)} {al(Ls)}", f"CAE EL {Ls['corto'].upper()}"),
                                          (f"{S(Ls)} cae ante {S(W)}", f"CAE EL {Ls['corto'].upper()}"), (f"bombazo: {S(W)} {Wv_('gana', 'ganan')} {al(Ls)}", f"CAE EL {Ls['corto'].upper()}"),
                                          (f"sorpresa: {S(Ls)} pierde con {S(W)}", f"CAE EL {Ls['corto'].upper()}")]))
